@@ -78,7 +78,8 @@ src/lib/returns/
   validate.ts    structure, cell, arithmetic and reconciliation checks
   kpis.ts        dashboard KPI definitions
   xml.ts         CBN call report XML (one file per sheet) + zip
-  ingest.ts      hash → parse → validate → KPIs → versioned save
+  cross-period.ts MFCR1000 YTD = last month's YTD + this month (warning)
+  ingest.ts      hash → parse → validate → cross-period → KPIs → versioned save
   trend.ts       KPI history per finance company
 src/lib/ledger/
   grid.ts        reads the accounting system's Excel 5.0 .xls export (or the same file saved as .xlsx)

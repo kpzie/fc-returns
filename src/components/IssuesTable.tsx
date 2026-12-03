@@ -17,6 +17,7 @@ const RULE_LABEL: Record<string, string> = {
   "sheet-header-label": "Header layout",
   "sheet-name-mismatch": "Sheet name",
   "no-column-header": "No column header",
+  "cross-period": "Doesn't follow last month",
   "ledger-difference": "Differs from ledger",
   "ledger-unmapped": "Account not mapped",
   "ledger-period": "Different date",

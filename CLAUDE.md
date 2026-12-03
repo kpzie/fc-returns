@@ -16,6 +16,7 @@ Run test + typecheck + lint + build before calling any change done.
 - `src/lib/returns/` — pure domain logic, no framework imports. Keep it that way.
   - `parse.ts` workbook → `ParsedReturn`. Every sheet: header block B2:C6 (CALLREPORT_ID, CALLREPORT_DESCRIPTION, FC_CODE, FC_NAME, AS_AT), column headers on the first non-empty row from 7 (usually 8; MFCR351 is 9), data until the first fully blank row.
   - `validate.ts` + `rules.ts` structure, cell type, arithmetic, cross-sheet reconciliation.
+  - `cross-period.ts` MFCR1000 YTD vs last month's return (warning; run from `ingest.ts`)
   - `kpis.ts` dashboard KPIs · `xml.ts` CBN call report XML + zip · `ingest.ts` hash→parse→validate→save · `trend.ts`
 - `src/lib/ledger/` — pure: reads the accounting system's ledger reports (Excel 5.0 .xls) and the GL-to-MFCR mapping workbook, cross-checks MFCR300/MFCR1000 (`crossCheck`, entry point `checkAgainstLedger`). Read-only aid: findings never change a return's status. Synthetic test files in `test/helpers/ledger-files.ts` copy the real export's layout; the real files stay out of the repo (`test/ledger-real.test.ts` runs them via env vars).
 - `src/lib/auth/` — `roles.ts` (pure: `can` / `authorize`), `config.ts` (Supabase vs dev user), `session.ts` (`getActor`). Check roles in every page/route AND in domain functions; RLS checks again. Tests in `test/rls.test.ts` run all migrations in PGlite.
