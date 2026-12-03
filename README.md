@@ -18,6 +18,7 @@ Web app for a CBN-licensed finance company's monthly return (MFCR/SFCR workbook,
 | Supabase store | Written and type-checked. End-to-end test written (`test/supabase-live.test.ts`) but **not yet run against a live project** |
 | Login / roles | Supabase Auth (email + password). Roles `uploader` / `approver`, enforced in the app and again by RLS (tested against real Postgres via PGlite). Not yet run against a live project. |
 | KPI list | Proposed set. Needs management sign-off. |
+| Ledger cross-check | On each return's page: upload the accounting system's Balance Sheet + Income Statement (.xls) and the GL-to-MFCR mapping workbook; MFCR300 / MFCR1000 are compared line by line. Read in memory, never stored. Tested on synthetic files in the export's exact layout and (locally, not committed) on the real October 2026 export. **The mapping is a draft until the finance team confirms it**, and units (₦ vs ₦'000) are unconfirmed, so differences are warnings only and never block export. |
 | Validation rules | Taken from the template's line descriptions. Each rule was checked against the template's own sample figures. Extend as CBN feedback comes in (`src/lib/returns/rules.ts`). |
 
 ## Run locally
@@ -79,10 +80,22 @@ src/lib/returns/
   xml.ts         CBN call report XML (one file per sheet) + zip
   ingest.ts      hash → parse → validate → KPIs → versioned save
   trend.ts       KPI history per finance company
+src/lib/ledger/
+  grid.ts        reads the accounting system's Excel 5.0 .xls export (or the same file saved as .xlsx)
+  report.ts      Balance Sheet / Income Statement report → accounts, checked against the report's own totals
+  mapping.ts     GL-to-MFCR mapping workbook ("BS mapping" / "IS mapping" sheets)
+  cross-check.ts MFCR300 / MFCR1000 vs mapped ledger figures · index.ts entry point with role check
 src/lib/auth/    roles.ts (who may do what, pure) · config.ts (Supabase vs local dev) · session.ts (current user)
 src/lib/store/   FileStore (dev) and SupabaseStore (prod) behind one interface
-src/app/         pages + API routes (/api/returns, /xml, /original, /submit)
+src/app/         pages + API routes (/api/returns, /xml, /original, /submit, /ledger-check)
 ```
+
+## Ledger cross-check
+
+The mapping workbook is the contract with the finance team: one row per ledger account, with `Ledger account`, `Proposed MFCR line`, `Sign` (turns the ledger figure into the CBN line amount: -1 for impairment, depreciation and expenses) and `Confirmed code` (overrides the proposal). The table ends at the first blank row. Account names match ignoring case and repeated spaces. A ledger account missing from the mapping is reported, not guessed.
+
+Client ledger files and the client's mapping workbook contain real data: never commit them. To check the reader against them locally:
+`LEDGER_BS_XLS=... LEDGER_IS_XLS=... LEDGER_MAPPING_XLSX=... npx vitest run test/ledger-real.test.ts`
 
 ## XML format
 

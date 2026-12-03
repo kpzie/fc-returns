@@ -13,6 +13,8 @@ Ordered by priority. ⛔ = blocked on the client/CBN.
 5. **Cross-period checks** — YEAR_TO_DATE should equal last month's YTD + this month's CURRENT_MONTH (MFCR1000) within a financial year. Warning level.
 6. **Upload size/timeouts on Vercel** — route handler body limits; if needed upload straight to Supabase Storage with a signed URL, then ingest.
 
+6b. ⛔ **Ledger mapping sign-off.** The draft GL-to-MFCR mapping (sent to the finance team as a workbook, 25 questions) must be confirmed before the cross-check's differences mean anything. Open points that move large figures: units (₦ vs ₦'000), lender types for borrowings (20120–20170), a liability account with a debit balance, tax provision, treasury-bill interest. Once confirmed: decide whether cross-check differences should stop submission, and consider saving the mapping in the app instead of uploading it each time.
+
 ## P2 — product
 7. ⛔ **KPI sign-off** with management; currency unit (₦ vs ₦'000) for display.
 8. Validation report export (PDF/CSV) to send back to whoever runs the source system.
@@ -21,6 +23,7 @@ Ordered by priority. ⛔ = blocked on the client/CBN.
 11. Audit log page (uploads, exports, submissions, by whom).
 
 ## Done
+- Ledger cross-check: MFCR300 / MFCR1000 vs the accounting system's Balance Sheet and Income Statement through the mapping workbook, on each return's page. Files read in memory only. Warnings only until the mapping is confirmed (6b).
 - Authentication + roles: Supabase Auth, `uploader` / `approver`, RLS tightened (0002), submission via `fc_submit_return`, service-role key only for the validated insert, uploaded_by / submitted_by recorded. RLS tested in PGlite; not yet run on a live project (item 1).
 - CBN call report XML exporter from accepted samples (one file per call report, zipped); validation proven clean on CBN-accepted data; MFCR100 codes may repeat.
 - Parser, validation (structure, types, 42 arithmetic + 10 reconciliation rules + 21 reconciliation warnings), KPIs, versioned storage, UI.

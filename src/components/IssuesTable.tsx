@@ -17,19 +17,38 @@ const RULE_LABEL: Record<string, string> = {
   "sheet-header-label": "Header layout",
   "sheet-name-mismatch": "Sheet name",
   "no-column-header": "No column header",
+  "ledger-difference": "Differs from ledger",
+  "ledger-unmapped": "Account not mapped",
+  "ledger-period": "Different date",
+  "ledger-totals": "Ledger report doesn't add up",
+  "ledger-sheet": "Missing sheet",
+  "mapping-code": "Mapping: line code",
+  "mapping-sign": "Mapping: sign",
+  "mapping-duplicate": "Mapping: account twice",
 };
 
-export default function IssuesTable({ issues }: { issues: Issue[] }) {
+const ALL_PASSED =
+  "All checks passed: every sheet and column is present, values are well-formed, totals add up and schedules reconcile.";
+
+export default function IssuesTable({
+  issues,
+  title = "Validation",
+  emptyMessage = ALL_PASSED,
+}: {
+  issues: Issue[];
+  title?: string;
+  emptyMessage?: string;
+}) {
   const [filter, setFilter] = useState<"all" | "error" | "warning">(issues.some((i) => i.severity === "error") ? "error" : "all");
   const shown = issues.filter((i) => filter === "all" || i.severity === filter);
   const count = (s: Issue["severity"]) => issues.filter((i) => i.severity === s).length;
 
   return (
     <section className="card">
-      <h2>Validation</h2>
+      <h2>{title}</h2>
       {issues.length === 0 ? (
         <p className="alert info" style={{ margin: 0 }}>
-          All checks passed: every sheet and column is present, values are well-formed, totals add up and schedules reconcile.
+          {emptyMessage}
         </p>
       ) : (
         <>

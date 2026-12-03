@@ -73,6 +73,7 @@ th { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; colo
 .badge.submitted { color: var(--accent); }
 .badge.error { color: var(--critical-text); }
 .badge.warning { color: var(--warning-text); }
+.badge.match { color: var(--good-text); }
 
 .dropzone { border: 2px dashed var(--border); border-radius: var(--radius); padding: 28px; text-align: center; transition: border-color 0.15s; }
 .dropzone.over { border-color: var(--accent); }

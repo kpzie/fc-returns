@@ -8,6 +8,7 @@ import { loadTrend } from "@/lib/returns/trend";
 import KpiDashboard from "@/components/KpiDashboard";
 import IssuesTable from "@/components/IssuesTable";
 import SubmitButton from "@/components/SubmitButton";
+import LedgerCheck from "@/components/LedgerCheck";
 import { STATUS_LABEL, formatDateTime, formatPeriod } from "@/lib/format";
 
 export const dynamic = "force-dynamic";
@@ -85,6 +86,7 @@ export default async function ReturnPage({ params }: { params: Promise<{ id: str
 
       <KpiDashboard kpis={rec.kpis} trend={trend} currentAsAt={rec.asAt} />
       <IssuesTable issues={rec.issues} />
+      <LedgerCheck id={rec.id} />
     </>
   );
 }
